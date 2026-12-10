@@ -1,0 +1,1360 @@
+[
+ {
+  "topic_id":0,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   733,
+   842,
+   936
+  ],
+  "central_ids":[
+   842,
+   733,
+   936
+  ],
+  "best_answer_ids":[
+   842,
+   733,
+   936
+  ]
+ },
+ {
+  "topic_id":1,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "IT Support",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   709,
+   364,
+   730,
+   516
+  ],
+  "central_ids":[
+   516,
+   730,
+   709
+  ],
+  "best_answer_ids":[
+   364,
+   730,
+   516
+  ]
+ },
+ {
+  "topic_id":2,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Software Bug"
+  ],
+  "ticket_ids":[
+   501,
+   1188,
+   765,
+   745
+  ],
+  "central_ids":[
+   1188,
+   501,
+   765
+  ],
+  "best_answer_ids":[
+   501,
+   745,
+   1188
+  ]
+ },
+ {
+  "topic_id":3,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   1083,
+   206,
+   798,
+   924
+  ],
+  "central_ids":[
+   924,
+   1083,
+   206
+  ],
+  "best_answer_ids":[
+   1083,
+   924,
+   798
+  ]
+ },
+ {
+  "topic_id":4,
+  "queue":"IT Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Service Disruption"
+  ],
+  "ticket_ids":[
+   1013,
+   296,
+   258,
+   1109,
+   621,
+   1133
+  ],
+  "central_ids":[
+   258,
+   1109,
+   296
+  ],
+  "best_answer_ids":[
+   296,
+   621,
+   258
+  ]
+ },
+ {
+  "topic_id":5,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Problem Resolution"
+  ],
+  "ticket_ids":[
+   579,
+   920,
+   647,
+   1201,
+   359,
+   7,
+   669,
+   902
+  ],
+  "central_ids":[
+   579,
+   359,
+   1201
+  ],
+  "best_answer_ids":[
+   579,
+   359,
+   920
+  ]
+ },
+ {
+  "topic_id":6,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   543,
+   696,
+   1119,
+   877,
+   69
+  ],
+  "central_ids":[
+   69,
+   543,
+   877
+  ],
+  "best_answer_ids":[
+   69,
+   877,
+   543
+  ]
+ },
+ {
+  "topic_id":7,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   317,
+   444,
+   357,
+   1023
+  ],
+  "central_ids":[
+   357,
+   1023,
+   444
+  ],
+  "best_answer_ids":[
+   357,
+   1023,
+   317
+  ]
+ },
+ {
+  "topic_id":8,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Hardware Failure"
+  ],
+  "ticket_ids":[
+   985,
+   658,
+   657,
+   886,
+   774,
+   163,
+   413,
+   742
+  ],
+  "central_ids":[
+   163,
+   774,
+   985
+  ],
+  "best_answer_ids":[
+   163,
+   886,
+   657
+  ]
+ },
+ {
+  "topic_id":9,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   439,
+   239,
+   149,
+   62
+  ],
+  "central_ids":[
+   62,
+   149,
+   439
+  ],
+  "best_answer_ids":[
+   239,
+   439,
+   149
+  ]
+ },
+ {
+  "topic_id":10,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   563,
+   280,
+   726,
+   275,
+   802
+  ],
+  "central_ids":[
+   726,
+   802,
+   563
+  ],
+  "best_answer_ids":[
+   275,
+   280,
+   726
+  ]
+ },
+ {
+  "topic_id":11,
+  "queue":"Product Support",
+  "top_tags":[
+   "Product Support",
+   "Technical Support",
+   "Returns and Exchanges"
+  ],
+  "ticket_ids":[
+   536,
+   447,
+   1000,
+   402,
+   471,
+   890
+  ],
+  "central_ids":[
+   447,
+   402,
+   890
+  ],
+  "best_answer_ids":[
+   447,
+   890,
+   471
+  ]
+ },
+ {
+  "topic_id":12,
+  "queue":"IT Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   512,
+   666,
+   499
+  ],
+  "central_ids":[
+   666,
+   499,
+   512
+  ],
+  "best_answer_ids":[
+   499,
+   666,
+   512
+  ]
+ },
+ {
+  "topic_id":13,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   982,
+   564,
+   75,
+   648,
+   558
+  ],
+  "central_ids":[
+   564,
+   648,
+   75
+  ],
+  "best_answer_ids":[
+   982,
+   648,
+   564
+  ]
+ },
+ {
+  "topic_id":14,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   624,
+   57,
+   403,
+   613
+  ],
+  "central_ids":[
+   624,
+   57,
+   403
+  ],
+  "best_answer_ids":[
+   613,
+   403,
+   624
+  ]
+ },
+ {
+  "topic_id":15,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Login Issue",
+   "Account Security"
+  ],
+  "ticket_ids":[
+   712,
+   682,
+   1107,
+   971
+  ],
+  "central_ids":[
+   971,
+   1107,
+   682
+  ],
+  "best_answer_ids":[
+   682,
+   1107,
+   712
+  ]
+ },
+ {
+  "topic_id":16,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   170,
+   330,
+   595,
+   911,
+   820
+  ],
+  "central_ids":[
+   595,
+   170,
+   820
+  ],
+  "best_answer_ids":[
+   170,
+   595,
+   911
+  ]
+ },
+ {
+  "topic_id":17,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   293,
+   37,
+   399,
+   203,
+   90,
+   200,
+   82,
+   693,
+   818,
+   307,
+   425,
+   677
+  ],
+  "central_ids":[
+   82,
+   293,
+   203
+  ],
+  "best_answer_ids":[
+   307,
+   818,
+   425
+  ]
+ },
+ {
+  "topic_id":18,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Hardware Failure"
+  ],
+  "ticket_ids":[
+   747,
+   544,
+   1036,
+   453,
+   417,
+   93,
+   270,
+   423,
+   10,
+   1081,
+   1105,
+   995
+  ],
+  "central_ids":[
+   1081,
+   995,
+   423
+  ],
+  "best_answer_ids":[
+   544,
+   93,
+   417
+  ]
+ },
+ {
+  "topic_id":19,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   184,
+   408,
+   442,
+   988,
+   873
+  ],
+  "central_ids":[
+   442,
+   988,
+   873
+  ],
+  "best_answer_ids":[
+   873,
+   408,
+   184
+  ]
+ },
+ {
+  "topic_id":20,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Urgent Issue",
+   "Software Bug"
+  ],
+  "ticket_ids":[
+   1176,
+   673,
+   369,
+   1162,
+   248,
+   98,
+   335,
+   61,
+   766,
+   484,
+   181,
+   114,
+   532
+  ],
+  "central_ids":[
+   766,
+   114,
+   1176
+  ],
+  "best_answer_ids":[
+   766,
+   484,
+   1162
+  ]
+ },
+ {
+  "topic_id":21,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Urgent Issue",
+   "Customer Service"
+  ],
+  "ticket_ids":[
+   250,
+   241,
+   630,
+   1202,
+   64
+  ],
+  "central_ids":[
+   630,
+   241,
+   1202
+  ],
+  "best_answer_ids":[
+   630,
+   1202,
+   64
+  ]
+ },
+ {
+  "topic_id":22,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Hardware Failure",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   290,
+   862,
+   355,
+   386,
+   345
+  ],
+  "central_ids":[
+   290,
+   386,
+   862
+  ],
+  "best_answer_ids":[
+   345,
+   862,
+   290
+  ]
+ },
+ {
+  "topic_id":23,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   779,
+   535,
+   906,
+   638,
+   550,
+   523,
+   1122,
+   815,
+   691,
+   865
+  ],
+  "central_ids":[
+   523,
+   815,
+   691
+  ],
+  "best_answer_ids":[
+   691,
+   535,
+   906
+  ]
+ },
+ {
+  "topic_id":24,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Hardware Failure",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   151,
+   562,
+   388,
+   715,
+   540
+  ],
+  "central_ids":[
+   540,
+   562,
+   715
+  ],
+  "best_answer_ids":[
+   562,
+   151,
+   715
+  ]
+ },
+ {
+  "topic_id":25,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   1113,
+   1001,
+   566,
+   542,
+   352,
+   1183
+  ],
+  "central_ids":[
+   566,
+   352,
+   542
+  ],
+  "best_answer_ids":[
+   1113,
+   566,
+   352
+  ]
+ },
+ {
+  "topic_id":26,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Login Issue",
+   "IT Support"
+  ],
+  "ticket_ids":[
+   653,
+   650,
+   961,
+   637
+  ],
+  "central_ids":[
+   650,
+   637,
+   961
+  ],
+  "best_answer_ids":[
+   650,
+   637,
+   961
+  ]
+ },
+ {
+  "topic_id":27,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   1138,
+   143,
+   643,
+   713,
+   298,
+   164
+  ],
+  "central_ids":[
+   143,
+   713,
+   643
+  ],
+  "best_answer_ids":[
+   143,
+   643,
+   713
+  ]
+ },
+ {
+  "topic_id":28,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Network Issue",
+   "Technical Support",
+   "IT Support"
+  ],
+  "ticket_ids":[
+   1048,
+   416,
+   1088,
+   1129,
+   215,
+   581,
+   309,
+   283,
+   302,
+   527,
+   598,
+   375,
+   412,
+   722,
+   1053
+  ],
+  "central_ids":[
+   215,
+   309,
+   1088
+  ],
+  "best_answer_ids":[
+   416,
+   412,
+   1048
+  ]
+ },
+ {
+  "topic_id":29,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Login Issue"
+  ],
+  "ticket_ids":[
+   526,
+   159,
+   80,
+   938
+  ],
+  "central_ids":[
+   526,
+   938,
+   159
+  ],
+  "best_answer_ids":[
+   938,
+   80,
+   159
+  ]
+ },
+ {
+  "topic_id":30,
+  "queue":"IT Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   870,
+   410,
+   631,
+   71
+  ],
+  "central_ids":[
+   870,
+   410,
+   631
+  ],
+  "best_answer_ids":[
+   631,
+   870,
+   410
+  ]
+ },
+ {
+  "topic_id":31,
+  "queue":"IT Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "IT Support"
+  ],
+  "ticket_ids":[
+   593,
+   1195,
+   646
+  ],
+  "central_ids":[
+   1195,
+   646,
+   593
+  ],
+  "best_answer_ids":[
+   593,
+   1195,
+   646
+  ]
+ },
+ {
+  "topic_id":32,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "IT Support"
+  ],
+  "ticket_ids":[
+   504,
+   329,
+   1170,
+   855,
+   519,
+   456
+  ],
+  "central_ids":[
+   456,
+   504,
+   1170
+  ],
+  "best_answer_ids":[
+   855,
+   519,
+   504
+  ]
+ },
+ {
+  "topic_id":33,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Hardware Failure",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   891,
+   931,
+   762,
+   649,
+   86
+  ],
+  "central_ids":[
+   649,
+   762,
+   891
+  ],
+  "best_answer_ids":[
+   762,
+   891,
+   86
+  ]
+ },
+ {
+  "topic_id":34,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Urgent Issue",
+   "Software Bug"
+  ],
+  "ticket_ids":[
+   432,
+   900,
+   365,
+   776,
+   404,
+   1004,
+   922,
+   771,
+   1131,
+   313,
+   452,
+   183,
+   249,
+   773,
+   905,
+   888
+  ],
+  "central_ids":[
+   432,
+   922,
+   773
+  ],
+  "best_answer_ids":[
+   183,
+   905,
+   888
+  ]
+ },
+ {
+  "topic_id":35,
+  "queue":"IT Support",
+  "top_tags":[
+   "Technical Support",
+   "Urgent Issue",
+   "Data Breach"
+  ],
+  "ticket_ids":[
+   652,
+   825,
+   1135,
+   344
+  ],
+  "central_ids":[
+   652,
+   344,
+   825
+  ],
+  "best_answer_ids":[
+   652,
+   1135,
+   344
+  ]
+ },
+ {
+  "topic_id":36,
+  "queue":"Product Support",
+  "top_tags":[
+   "Product Support",
+   "Technical Support"
+  ],
+  "ticket_ids":[
+   431,
+   887,
+   1157,
+   360,
+   1068,
+   433,
+   133
+  ],
+  "central_ids":[
+   1068,
+   431,
+   360
+  ],
+  "best_answer_ids":[
+   887,
+   431,
+   133
+  ]
+ },
+ {
+  "topic_id":37,
+  "queue":"Product Support",
+  "top_tags":[
+   "Product Support",
+   "Technical Support",
+   "Warranty Claim"
+  ],
+  "ticket_ids":[
+   997,
+   909,
+   991,
+   165
+  ],
+  "central_ids":[
+   165,
+   991,
+   997
+  ],
+  "best_answer_ids":[
+   997,
+   165,
+   909
+  ]
+ },
+ {
+  "topic_id":38,
+  "queue":"IT Support",
+  "top_tags":[
+   "Technical Support",
+   "Urgent Issue",
+   "Service Disruption"
+  ],
+  "ticket_ids":[
+   697,
+   899,
+   368,
+   277
+  ],
+  "central_ids":[
+   697,
+   277,
+   368
+  ],
+  "best_answer_ids":[
+   277,
+   899,
+   697
+  ]
+ },
+ {
+  "topic_id":39,
+  "queue":"Product Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support",
+   "Hardware Failure"
+  ],
+  "ticket_ids":[
+   40,
+   889,
+   957,
+   213,
+   1175,
+   864,
+   45,
+   460,
+   229,
+   816,
+   1052,
+   109,
+   318,
+   284
+  ],
+  "central_ids":[
+   40,
+   460,
+   864
+  ],
+  "best_answer_ids":[
+   889,
+   460,
+   284
+  ]
+ },
+ {
+  "topic_id":40,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   1057,
+   96,
+   211,
+   518,
+   565
+  ],
+  "central_ids":[
+   211,
+   565,
+   518
+  ],
+  "best_answer_ids":[
+   96,
+   211,
+   1057
+  ]
+ },
+ {
+  "topic_id":41,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Product Support"
+  ],
+  "ticket_ids":[
+   434,
+   1164,
+   969,
+   655,
+   777,
+   265,
+   625
+  ],
+  "central_ids":[
+   434,
+   265,
+   655
+  ],
+  "best_answer_ids":[
+   655,
+   1164,
+   777
+  ]
+ },
+ {
+  "topic_id":42,
+  "queue":"IT Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   252,
+   610,
+   18
+  ],
+  "central_ids":[
+   610,
+   18,
+   252
+  ],
+  "best_answer_ids":[
+   252,
+   18,
+   610
+  ]
+ },
+ {
+  "topic_id":43,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Urgent Issue",
+   "Service Disruption"
+  ],
+  "ticket_ids":[
+   764,
+   721,
+   378,
+   717,
+   267
+  ],
+  "central_ids":[
+   378,
+   717,
+   721
+  ],
+  "best_answer_ids":[
+   721,
+   764,
+   378
+  ]
+ },
+ {
+  "topic_id":44,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Software Bug",
+   "Technical Support",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   592,
+   201,
+   1128
+  ],
+  "central_ids":[
+   1128,
+   201,
+   592
+  ],
+  "best_answer_ids":[
+   201,
+   1128,
+   592
+  ]
+ },
+ {
+  "topic_id":45,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "Urgent Issue"
+  ],
+  "ticket_ids":[
+   980,
+   975,
+   680,
+   814,
+   600,
+   547,
+   105,
+   478
+  ],
+  "central_ids":[
+   600,
+   680,
+   975
+  ],
+  "best_answer_ids":[
+   478,
+   547,
+   980
+  ]
+ },
+ {
+  "topic_id":46,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Urgent Issue",
+   "Technical Support",
+   "Service Outage"
+  ],
+  "ticket_ids":[
+   74,
+   524,
+   259,
+   919,
+   1141,
+   1147,
+   15,
+   676,
+   110
+  ],
+  "central_ids":[
+   74,
+   524,
+   919
+  ],
+  "best_answer_ids":[
+   919,
+   15,
+   524
+  ]
+ },
+ {
+  "topic_id":47,
+  "queue":"Technical Support",
+  "top_tags":[
+   "IT Support",
+   "Urgent Issue",
+   "Technical Support"
+  ],
+  "ticket_ids":[
+   599,
+   1149,
+   557,
+   393,
+   976,
+   1092,
+   224,
+   33,
+   960,
+   1150
+  ],
+  "central_ids":[
+   33,
+   393,
+   1092
+  ],
+  "best_answer_ids":[
+   224,
+   976,
+   599
+  ]
+ },
+ {
+  "topic_id":48,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "Software Bug",
+   "IT Support"
+  ],
+  "ticket_ids":[
+   472,
+   847,
+   134,
+   300
+  ],
+  "central_ids":[
+   134,
+   847,
+   472
+  ],
+  "best_answer_ids":[
+   472,
+   134,
+   300
+  ]
+ },
+ {
+  "topic_id":49,
+  "queue":"Technical Support",
+  "top_tags":[
+   "Technical Support",
+   "IT Support",
+   "Technical Guidance"
+  ],
+  "ticket_ids":[
+   783,
+   1062,
+   137,
+   445,
+   1121,
+   474,
+   1174,
+   144,
+   1026
+  ],
+  "central_ids":[
+   1121,
+   445,
+   137
+  ],
+  "best_answer_ids":[
+   474,
+   783,
+   1062
+  ]
+ }
+]

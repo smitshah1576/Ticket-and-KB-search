@@ -1,0 +1,13 @@
+# Python environment and caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Raw Kaggle dataset (59 MB, download it separately)
+kaggle_it_helpdesk_dataset/
+
+# Generated files that are quick to rebuild by running the notebook
+data/*.parquet
+embeddings/
+
+# Kept in git: data/kb_topics.json and data/kb_articles.jsonl (about 1 hour of LLM time to regenerate)
