@@ -6,8 +6,12 @@ __pycache__/
 # Raw Kaggle dataset (59 MB, download it separately)
 kaggle_it_helpdesk_dataset/
 
-# Generated files that are quick to rebuild by running the notebook
+# Generated files that are quick to rebuild
+# - data/*.parquet: notebooks/01_kb.ipynb
+# - embeddings/: notebooks/01_kb.ipynb and src/build_tickets_index.py
+# - chroma/: src/build_tickets_index.py (vector database)
 data/*.parquet
 embeddings/
+chroma/
 
 # Kept in git: data/kb_topics.json and data/kb_articles.jsonl (about 1 hour of LLM time to regenerate)
