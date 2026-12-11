@@ -7,7 +7,7 @@ Semantic search over IT helpdesk tickets and a knowledge base (KB) of articles t
 2. Build ticket similarity search and KB search, with a pre-filter for "Tickets only" or "KB only".
 3. Compare embedding only the title with embedding the full text.
 
-**Status:** goal 1 is done (50 articles). Goal 2: ticket similarity search is built; KB search and the pre-filter are not yet. Goal 3 is not built yet.
+**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search and the pre-filter. Goal 3 is not built yet.
 
 ## Data
 [Customer IT Support - Ticket Dataset](https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets) on Kaggle. This project uses `dataset-tickets-multi-lang3-4k.csv`, English tickets only.
@@ -30,16 +30,23 @@ Everything runs locally on CPU. No GPU or API key is needed.
    ```
 3. Open `notebooks/01_kb.ipynb` and run all cells. The article-generation cell is commented out because it takes about an hour; uncomment it to regenerate.
 
-## Ticket similarity search (`src/`)
-The 1,035 train tickets are embedded (`full_text` = subject + body, `mxbai-embed-large`, normalised) and stored in a ChromaDB collection `tickets` with cosine distance. Each entry keeps the ticket's subject, answer, queue, type, priority and tags as metadata.
+## Search (`src/`)
+Two ChromaDB collections (cosine distance, `mxbai-embed-large`, normalised):
+- `tickets`: the 1,035 train tickets, embedded on `full_text` (subject + body). Metadata: subject, answer, queue, type, priority, tags.
+- `kb_articles`: the 50 KB articles, embedded on the problem side (title + symptoms + cause), because queries describe problems. The full article is stored as the document. Metadata: title, queue, tags, source ticket ids.
+
+**Pre-filter:** `scope` picks which collections are searched before any similarity is computed: `tickets` (tickets only), `kb` (KB only) or `all` (both, merged by similarity).
 
 Run from the project root, after the notebook has created `data/train.parquet` and `data/test.parquet`:
 ```bash
-python -m src.build_tickets_index                    # embed + build chroma/ (embeddings cached in embeddings/train_full.npy)
-python -m src.search 817                             # query = subject + body of test ticket 817
-python -m src.search "printer won't connect to Wi-Fi"  # any text
+python -m src.build_tickets_index                    # embed + build the tickets collection (cache: embeddings/train_full.npy)
+python -m src.build_kb_index                         # embed + build the kb_articles collection (cache: embeddings/kb_full.npy)
+python main.py                                       # asks for the query, scope and number of results
 ```
-In Python: `from src.search import search_tickets; search_tickets(text, k=5)` returns a list of dicts with `id`, `similarity` and the metadata.
+`main.py` asks for three things: the query (any text, or a test ticket id whose subject + body becomes the query), the scope (`all`, `tickets` or `kb`; Enter = `all`) and the number of results (Enter = 5).
+
+It then prints the matches and streams a final resolution from `qwen2.5:7b` (`src/resolve.py`). The model gets the query plus each match: the full article for a KB result, and the ticket text plus the agent's answer for a ticket. It is told to give the likely cause, numbered steps that cite their sources (`[KB-002]`, `[Ticket 516]`), and when to escalate.
+In Python: `from src.search import search; search(text, scope="all", k=5)` returns a list of dicts with `id`, `source` (`tickets` or `kb`), `similarity` and the metadata. `search_tickets(text)` and `search_kb(text)` are shortcuts.
 
 ## Pipeline (`notebooks/01_kb.ipynb`)
 
@@ -64,7 +71,8 @@ The test set is split off **before** any KB work, so no test ticket is used to w
 | `data/kb_pool.parquet` | no | The 379 tickets used to choose topics |
 | `embeddings/pool_full.npy` | no | Pool vectors; row *i* belongs to row *i* of `kb_pool.parquet` |
 | `embeddings/train_full.npy` | no | Train-ticket vectors; row *i* belongs to row *i* of `train.parquet` |
-| `chroma/` | no | ChromaDB database with the `tickets` collection |
+| `embeddings/kb_full.npy` | no | KB-article vectors; row *i* belongs to line *i* of `kb_articles.jsonl` |
+| `chroma/` | no | ChromaDB database with the `tickets` and `kb_articles` collections |
 
 Example article:
 ```json

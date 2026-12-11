@@ -6,3 +6,4 @@ EMB_DIR = ROOT / "embeddings"
 CHROMA_DIR = ROOT / "chroma"
 
 EMBED_MODEL = "mxbai-embed-large"
+LLM_MODEL = "qwen2.5:7b"

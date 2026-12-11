@@ -6,16 +6,25 @@ import pandas as pd
 from src.config import CHROMA_DIR, DATA_DIR, EMB_DIR
 from src.embed import embed_cached
 
+
 train = pd.read_parquet(DATA_DIR / "train.parquet")
 vecs = embed_cached(train["full_text"].tolist(), EMB_DIR / "train_full.npy")
 
-# Chroma metadata must be single values, so the tags become one string
-tag_cols = [f"tag_{i}" for i in range(1, 10)]
-train["tags"] = train[tag_cols].apply(lambda row: "|".join(row.dropna()), axis=1)
+# Chroma metadata must be single values, so the tags (tag_1 ... tag_9) become one string
+tag_cols = ["tag_" + str(i) for i in range(1, 10)]
+
+
+def join_tags(row):
+    return "|".join(row.dropna())
+
+
+train["tags"] = train[tag_cols].apply(join_tags, axis=1)
+
 metadatas = train[["subject", "answer", "queue", "type", "priority", "tags"]].to_dict("records")
 
 client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-if "tickets" in [c.name for c in client.list_collections()]:
+existing = [collection.name for collection in client.list_collections()]
+if "tickets" in existing:
     client.delete_collection("tickets")  # rebuild from scratch
 tickets = client.create_collection("tickets", configuration={"hnsw": {"space": "cosine"}})
 

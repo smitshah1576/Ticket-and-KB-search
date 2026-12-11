@@ -1,34 +1,63 @@
-# Ticket similarity search.
-# Run from the project root:
-#   python -m src.search 817                                (a test ticket id: its subject + body is the query)
-#   python -m src.search "printer won't connect to Wi-Fi"   (any text)
-import sys
 
 import chromadb
-import pandas as pd
 
-from src.config import CHROMA_DIR, DATA_DIR
+from src.config import CHROMA_DIR
 from src.embed import embed
 
-tickets = chromadb.PersistentClient(path=str(CHROMA_DIR)).get_collection("tickets")
+client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+COLLECTIONS = {"tickets": client.get_collection("tickets"), "kb": client.get_collection("kb_articles")}
+SCOPES = {"all": ["tickets", "kb"], "tickets": ["tickets"], "kb": ["kb"]}
 
 
-def search_tickets(query, k=5):
-    res = tickets.query(query_embeddings=embed([query]), n_results=k)
+def query_collection(source, query_vec, k):
+    res = COLLECTIONS[source].query(query_embeddings=query_vec, n_results=k)
+    # Chroma returns one list per query; we send one query, so take index 0
+    ids = res["ids"][0]
+    distances = res["distances"][0]
+    metadatas = res["metadatas"][0]
+    documents = res["documents"][0]
+
     results = []
-    for id, dist, meta in zip(res["ids"][0], res["distances"][0], res["metadatas"][0]):
-        results.append({"id": id, "similarity": 1 - dist, **meta})
+    for i in range(len(ids)):
+        result = {
+            "id": ids[i],
+            "source": source,
+            "similarity": 1 - distances[i],
+            # subject + body for a ticket, the full article for a KB entry
+            "document": documents[i],
+        }
+        result.update(metadatas[i])  # add subject/title, queue, tags, ...
+        results.append(result)
     return results
 
 
-if __name__ == "__main__":
-    arg = sys.argv[1]
-    if arg.isdigit():
-        test = pd.read_parquet(DATA_DIR / "test.parquet").set_index("id")
-        query = test.loc[int(arg), "full_text"]
-    else:
-        query = arg
-    print("Query:", query[:100], "\n")
+def get_similarity(result):
+    return result["similarity"]
 
-    for r in search_tickets(query):
-        print(f"{r['similarity']:.3f}  {r['id']}  [{r['queue']}]  {r['subject']}")
+
+def search(query, scope="all", k=5):
+    """Search tickets, KB articles, or both.
+
+    The scope is a pre-filter: it picks which collections are searched before any
+    similarity is computed, so "kb" never returns a ticket and vice versa.
+    With "all", both are searched and the top k are merged by similarity
+    (same embedding model and cosine space, so the scores are comparable).
+    """
+    if scope not in SCOPES:
+        raise ValueError("scope must be one of all, tickets, kb; got " + str(scope))
+    query_vec = embed([query])
+
+    results = []
+    for source in SCOPES[scope]:
+        results.extend(query_collection(source, query_vec, k))
+
+    results.sort(key=get_similarity, reverse=True)  # most similar first
+    return results[:k]
+
+
+def search_tickets(query, k=5):
+    return search(query, scope="tickets", k=k)
+
+
+def search_kb(query, k=5):
+    return search(query, scope="kb", k=k)
