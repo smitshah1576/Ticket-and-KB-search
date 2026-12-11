@@ -1,0 +1,182 @@
+[
+  {
+    "query_id": "817",
+    "query": "Notification Regarding Samsung Galaxy S21 Ultra Problem: Request for Assistance\nDear Customer Service Team, I am reaching out to inform you about a problem with my recently acquired Samsung Galaxy S21 Ultra. The device is experiencing issues and is not functioning as anticipated. Could you kindly help me address this matter as soon as possible? My account identifier is . I appreciate your assistance! Sincerely,",
+    "relevant_kb_ids": [
+      "KB-030",
+      "KB-012",
+      "KB-005",
+      "KB-026",
+      "KB-038"
+    ],
+    "relevant_ticket_ids": [
+      "1074",
+      "1145",
+      "319",
+      "1141",
+      "1203"
+    ]
+  },
+  {
+    "query_id": "11",
+    "query": "Assistance Required: Wireless Setup Issue\nDear Tech Online Store Customer Support, I'm requesting assistance with setting up the wireless connection for my Compact All-in-One color printer, the HP DeskJet 3755. I am unable to proceed with the current instructions provided. Could you guide me through the necessary steps? Thank you for your help. Sincerely, .",
+    "relevant_kb_ids": [
+      "KB-033",
+      "KB-018",
+      "KB-042",
+      "KB-037",
+      "KB-009"
+    ],
+    "relevant_ticket_ids": [
+      "504",
+      "456",
+      "627",
+      "699",
+      "659"
+    ]
+  },
+  {
+    "query_id": "58",
+    "query": "Internet Connectivity Issues\nDear IT Services Customer Support,\n\nI am experiencing frequent internet connectivity issues with my Cisco Router ISR4331. The router has been facing disconnections frequently, which has significantly impacted the overall network stability at my location. Despite attempting several troubleshooting steps, including resetting the router and checking all connections, the issue persists. Could you please assist with resolving this problem at the earliest convenience?\n\nThank you for your assistance.\n\nBest regards,",
+    "relevant_kb_ids": [
+      "KB-029",
+      "KB-002",
+      "KB-021",
+      "KB-018",
+      "KB-031"
+    ],
+    "relevant_ticket_ids": [
+      "278",
+      "490",
+      "1156",
+      "390",
+      "1154"
+    ]
+  },
+  {
+    "query_id": "316",
+    "query": "Configuration Change Request\nDear IT Services Customer Support, I hope this message finds you well. My name is , and I am currently working with our organization's AWS Management Service. We are reaching out to request a configuration adjustment to our existing AWS cloud infrastructure to ensure better cost optimization and enhanced security. Our current setup has served us well, but as our usage continues to expand and evolve, we have identified areas where changes could be beneficial. After a thorough internal review and analysis of our AWS usage patterns, we have pinpointed certain inefficiencies and potential vulnerabilities. Among these, we noted that our resource allocation is not optimized for the variable usage patterns we experience throughout the fiscal quarters. Furthermore, while our existing security protocols have shielded us effectively, recent advancements and threats necessitate an upgrade to stay ahead. In addition to achieving these objectives, we are also keen on integrating automated scaling options, which we believe will further help us manage our spending by tailoring resource deployment to real-time demand. We understand the importance of aligning our systems with the best practices recommended by AWS, and therefore seek your guidance and support to implement the necessary adjustments smoothly. Our account number is , and you can reach me directly at for any further information you may require. Additionally, we would welcome a scheduled discussion with one of your specialists at your earliest convenience to better understand the steps needed to implement these changes efficiently. Thank you for your attention to this matter. We are looking forward to your prompt response and support to enhance our AWS capabilities ensuring both cost-effectiveness and top-tier security for our organization. Warm regards,",
+    "relevant_kb_ids": [
+      "KB-050",
+      "KB-047",
+      "KB-048",
+      "KB-039",
+      "KB-028"
+    ],
+    "relevant_ticket_ids": [
+      "572",
+      "571",
+      "394",
+      "1089",
+      "223"
+    ]
+  },
+  {
+    "query_id": "486",
+    "query": "Requesting details on IT systems transition plan and support\nDear IT Services Customer Support, \n\nI am writing to inquire about the requested transition plan for the administrative features of our IT systems, primarily focused on server support and optimization. As clients, we seek a detailed overview to understand how these enhancements, particularly under your IT Consulting Service, will be implemented. Our team is eager to ensure a smooth transition, and detailed guidance from your experts will be crucial. \n\nPlease include any relevant timelines, expectations, or preparatory actions required on our part. We appreciate your prompt response and expert advice in helping us achieve optimal system performance. \n\nThank you,",
+    "relevant_kb_ids": [
+      "KB-048",
+      "KB-047",
+      "KB-039",
+      "KB-050",
+      "KB-041"
+    ],
+    "relevant_ticket_ids": [
+      "789",
+      "972",
+      "602",
+      "636",
+      "77"
+    ]
+  },
+  {
+    "query_id": "763",
+    "query": "Request for AWS Service Optimization Assistance\nDear Customer Support Team,\n\nI am writing to request your assistance with optimizing our AWS management services to achieve improved cost efficiency and enhanced performance in our cloud infrastructure. As we increasingly rely on AWS services for our business operations, it has become imperative to ensure that our usage is as cost-effective and efficient as possible.\n\nCurrently, we are encountering challenges in managing our AWS resources, leading to unexpected costs and suboptimal performance. Our primary goals are to optimize our cloud architecture, streamline resource allocation, and employ best-practice strategies for cost management while maintaining high availability and performance standards.\n\nWe would appreciate a detailed analysis of our current AWS usage patterns and recommendations for optimization techniques tailored to our specific needs. Please let us know how your team can assist us in achieving these objectives and enhancing the overall efficiency of our AWS management services. Thank you for your attention and support.\n\nBest regards,",
+    "relevant_kb_ids": [
+      "KB-050",
+      "KB-047",
+      "KB-048",
+      "KB-028",
+      "KB-041"
+    ],
+    "relevant_ticket_ids": [
+      "237",
+      "507",
+      "785",
+      "702",
+      "141"
+    ]
+  },
+  {
+    "query_id": "479",
+    "query": "Network Issues with Cisco Router\nWe are experiencing poor network performance on our Cisco Router ISR4331. The problem started after a recent firmware update. Please assist in resolving this issue.",
+    "relevant_kb_ids": [
+      "KB-029",
+      "KB-002",
+      "KB-018",
+      "KB-021",
+      "KB-009"
+    ],
+    "relevant_ticket_ids": [
+      "556",
+      "362",
+      "20",
+      "598",
+      "661"
+    ]
+  },
+  {
+    "query_id": "294",
+    "query": "Inquiry Regarding Enhancement of Server Administration Techniques\nGreetings,\n\nI trust this message finds you in good spirits. My name is , and I am contacting your reputable IT Consulting Firm as we seek to enhance our existing server administration methodologies. We are especially eager to learn how we can bring greater efficiency and scalability into our operations. Furthermore, we are on the lookout for solutions that could significantly boost usability for our team while effectively managing the servers.\n\nAt present, our organization is facing difficulties related to the speed and reliability of our server systems, and we believe that with the right insights and solutions from your skilled consultants, we can implement strategic improvements. It would be immensely beneficial to receive an overview of the services your firm offers that specifically targets enhancements in server administration.\n\nAdditionally, could you supply us with any available packages or solutions that may fit our habitual usage patterns? We are seeking recommendations that align with our immediate needs and prospective growth requirements.\n\nThank you for your support. We eagerly await your valuable insights and the possibility of collaborating with you.\n\nKind regards,",
+    "relevant_kb_ids": [
+      "KB-048",
+      "KB-050",
+      "KB-047",
+      "KB-032",
+      "KB-027"
+    ],
+    "relevant_ticket_ids": [
+      "474",
+      "1115",
+      "77",
+      "972",
+      "1044"
+    ]
+  },
+  {
+    "query_id": "419",
+    "query": "Immediate Assistance Required for AWS Performance Issues\nDear Customer Support Team,\n\nI am writing to urgently bring to your attention a critical situation affecting our operations related to the AWS Management Service. We have been encountering severe performance issues that are significantly impacting our deployment and hosting capabilities. This has resulted in considerable disruptions to our daily operations, and it is imperative that we resolve these problems at the earliest.\n\nOur team has attempted to troubleshoot the situation internally but with limited success. We believe the issues might be stemming from some recent changes made to the configuration settings. As this slow performance is affecting our service delivery and customer satisfaction, we need expert consultation to identify and fix the root causes without further delay.\n\nPlease prioritize this request and provide us with an immediate consultation slot with one of your AWS experts. We are counting on your prompt technical support to restore our services. Feel free to contact me at for further information.\n\nThank you for your swift assistance.\n\nKind regards,",
+    "relevant_kb_ids": [
+      "KB-047",
+      "KB-048",
+      "KB-041",
+      "KB-050",
+      "KB-005"
+    ],
+    "relevant_ticket_ids": [
+      "74",
+      "272",
+      "620",
+      "337",
+      "780"
+    ]
+  },
+  {
+    "query_id": "959",
+    "query": "Immediate help required for significant Jira problem\nJira dashboards are failing to load in version 8.20.",
+    "relevant_kb_ids": [
+      "KB-035",
+      "KB-045",
+      "KB-041",
+      "KB-027",
+      "KB-028"
+    ],
+    "relevant_ticket_ids": [
+      "1128",
+      "922",
+      "194",
+      "432",
+      "249"
+    ]
+  }
+]

@@ -53,8 +53,8 @@ def resolve(query, results):
     stream = ollama.chat(
         model=LLM_MODEL,
         messages=messages,
-        options={"temperature": 0.3, "num_ctx": 8192},  # room for up to ~10 long sources
-        stream=True,  # get the answer in small pieces instead of waiting for all of it
+        options={"temperature": 0.3, "num_ctx": 8192}, 
+        stream=True,  # 
     )
 
     full_text = ""

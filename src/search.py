@@ -11,7 +11,6 @@ SCOPES = {"all": ["tickets", "kb"], "tickets": ["tickets"], "kb": ["kb"], "ticke
 
 def query_collection(source, query_vec, k):
     res = COLLECTIONS[source].query(query_embeddings=query_vec, n_results=k)
-    # Chroma returns one list per query; we send one query, so take index 0
     ids = res["ids"][0]
     distances = res["distances"][0]
     metadatas = res["metadatas"][0]
@@ -23,10 +22,9 @@ def query_collection(source, query_vec, k):
             "id": ids[i],
             "source": source,
             "similarity": 1 - distances[i],
-            # subject + body for a ticket, the full article for a KB entry
             "document": documents[i],
         }
-        result.update(metadatas[i])  # add subject/title, queue, tags, ...
+        result.update(metadatas[i])  
         results.append(result)
     return results
 
@@ -37,7 +35,6 @@ def get_similarity(result):
 
 def search(query, scope="all", k=5):
     """Search tickets, KB articles, or both.
-
     The scope is a pre-filter: it picks which collections are searched before any
     similarity is computed, so "kb" never returns a ticket and vice versa.
     With "all", both are searched and the top k are merged by similarity

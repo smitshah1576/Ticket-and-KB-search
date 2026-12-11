@@ -1,5 +1,4 @@
 # Interactive search over tickets and KB articles.
-# Run from the project root: python main.py
 import pandas as pd
 
 from src.config import DATA_DIR, LLM_MODEL
@@ -17,7 +16,6 @@ def ask_query():
             continue
         if not text.isdigit():
             return text
-        # A number is a test ticket id: use its subject + body as the query
         if int(text) in test.index:
             return test.loc[int(text), "full_text"]
         print("No test ticket with id " + text + ".")
