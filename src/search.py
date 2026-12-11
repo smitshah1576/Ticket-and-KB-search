@@ -5,8 +5,8 @@ from src.config import CHROMA_DIR
 from src.embed import embed
 
 client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-COLLECTIONS = {"tickets": client.get_collection("tickets"), "kb": client.get_collection("kb_articles")}
-SCOPES = {"all": ["tickets", "kb"], "tickets": ["tickets"], "kb": ["kb"]}
+COLLECTIONS = {"tickets": client.get_collection("tickets"), "kb": client.get_collection("kb_articles"), "tickets2": client.get_collection("tickets2"), "kb2": client.get_collection("kb_articles2")}
+SCOPES = {"all": ["tickets", "kb"], "tickets": ["tickets"], "kb": ["kb"], "tickets2": ["tickets2"], "kb2": ["kb2"]}
 
 
 def query_collection(source, query_vec, k):
@@ -44,7 +44,7 @@ def search(query, scope="all", k=5):
     (same embedding model and cosine space, so the scores are comparable).
     """
     if scope not in SCOPES:
-        raise ValueError("scope must be one of all, tickets, kb; got " + str(scope))
+        raise ValueError("scope must be one of all, tickets, tickets2, kb; got " + str(scope))
     query_vec = embed([query])
 
     results = []
@@ -55,9 +55,3 @@ def search(query, scope="all", k=5):
     return results[:k]
 
 
-def search_tickets(query, k=5):
-    return search(query, scope="tickets", k=k)
-
-
-def search_kb(query, k=5):
-    return search(query, scope="kb", k=k)

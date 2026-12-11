@@ -25,12 +25,12 @@ def ask_query():
 
 def ask_scope():
     while True:
-        scope = input("Search in all/tickets/kb [all]: ").strip().lower()
+        scope = input("Search in all/tickets/tickets2/kb/kb2 [all]: ").strip().lower()
         if scope == "":
             scope = "all"
         if scope in SCOPES:
             return scope
-        print("Choose one of: all, tickets, kb.")
+        print("Choose one of: all, tickets, tickets2, kb, kb2.")
 
 
 def ask_k():
@@ -51,10 +51,10 @@ if __name__ == "__main__":
 
     results = search(query, scope=scope, k=k)
     for r in results:
-        if r["source"] == "tickets":
-            title = r["subject"]
-        else:
+        if r["source"] == "kb" or r["source"] == "kb2":
             title = r["title"]
+        else:
+            title = r["subject"]
         similarity = "%.3f" % r["similarity"]
         line = similarity + "  " + r["source"].ljust(7) + "  " + r["id"].ljust(6) + "  [" + r["queue"] + "]  " + title
         print(line)

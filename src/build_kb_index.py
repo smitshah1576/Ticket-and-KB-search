@@ -51,13 +51,21 @@ for article in articles:
         "source_ticket_ids": "|".join(ticket_ids),
     })
 
-vecs = embed_cached(problem_texts, EMB_DIR / "kb_full.npy")
+vecs2 = embed_cached(problem_texts, EMB_DIR / "kb_problem.npy")
+vecs = embed_cached(documents, EMB_DIR / "kb_full.npy")
 
 client = chromadb.PersistentClient(path=str(CHROMA_DIR))
 existing = [collection.name for collection in client.list_collections()]
+
+if "kb_articles2" in existing:
+    client.delete_collection("kb_articles2")  # rebuild from scratch
+kb_problem = client.create_collection("kb_articles2", configuration={"hnsw": {"space": "cosine"}})
+
 if "kb_articles" in existing:
     client.delete_collection("kb_articles")  # rebuild from scratch
-kb = client.create_collection("kb_articles", configuration={"hnsw": {"space": "cosine"}})
+kb_full = client.create_collection("kb_articles", configuration={"hnsw": {"space": "cosine"}})
 
-kb.add(ids=ids, embeddings=vecs, documents=documents, metadatas=metadatas)
-print("kb:", kb.count())
+kb_problem.add(ids=ids, embeddings=vecs2, documents=documents, metadatas=metadatas)
+print("kb_problem:", kb_problem.count())
+kb_full.add(ids=ids, embeddings=vecs, documents=documents, metadatas=metadatas)
+print("kb_full:", kb_full.count())

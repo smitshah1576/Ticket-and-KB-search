@@ -7,7 +7,7 @@ Semantic search over IT helpdesk tickets and a knowledge base (KB) of articles t
 2. Build ticket similarity search and KB search, with a pre-filter for "Tickets only" or "KB only".
 3. Compare embedding only the title with embedding the full text.
 
-**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search, the pre-filter, and an LLM resolution built from the results. Goal 3 is not built yet.
+**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search, the pre-filter, and an LLM resolution built from the results. Goal 3 is in progress: both embedding variants are built and searchable (`tickets` / `tickets2`, `kb` / `kb2`), but no evaluation over the test set yet.
 
 ## Data
 [Customer IT Support - Ticket Dataset](https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets) on Kaggle. This project uses `dataset-tickets-multi-lang3-4k.csv`, English tickets only.
@@ -33,32 +33,44 @@ Everything runs locally on CPU. No GPU or API key is needed.
 ## Search and resolution
 | File | What it does |
 |---|---|
-| `src/build_tickets_index.py` | Embeds the train tickets and builds the `tickets` collection |
-| `src/build_kb_index.py` | Embeds the KB articles and builds the `kb_articles` collection |
+| `src/build_tickets_index.py` | Embeds the train tickets twice (full text and title) and builds `tickets` and `tickets2` |
+| `src/build_kb_index.py` | Embeds the KB articles twice (full article and problem text) and builds `kb_articles` and `kb_articles2` |
 | `src/search.py` | Searches one or both collections |
 | `src/resolve.py` | Sends the query and the search results to `qwen2.5:7b` and streams the resolution |
 | `main.py` | Asks for the query and settings, prints the matches, then the resolution |
 
 Run from the project root, after the notebook has created `data/train.parquet` and `data/test.parquet`:
 ```bash
-python -m src.build_tickets_index    # embed + build the tickets collection (cache: embeddings/train_full.npy)
-python -m src.build_kb_index         # embed + build the kb_articles collection (cache: embeddings/kb_full.npy)
+python -m src.build_tickets_index    # builds tickets + tickets2 (cache: embeddings/train_full.npy, train_title.npy)
+python -m src.build_kb_index         # builds kb_articles + kb_articles2 (cache: embeddings/kb_full.npy, kb_problem.npy)
 python main.py                       # interactive search + resolution
 ```
 
 ### Search
-Two ChromaDB collections (cosine distance, `mxbai-embed-large`, normalised):
-- `tickets`: the 1,035 train tickets, embedded on `full_text` (subject + body). Metadata: subject, answer, queue, type, priority, tags.
-- `kb_articles`: the 50 KB articles, embedded on the problem side (title + symptoms + cause), because queries describe problems. The full article is stored as the document. Metadata: title, queue, tags, source ticket ids.
+Four ChromaDB collections (cosine distance, `mxbai-embed-large`, normalised). Each pair holds the same items with the same metadata and stored text; **only the embedded text differs**, so the pair can be compared on retrieval alone (goal 3).
 
-**Pre-filter:** `scope` picks which collections are searched before any similarity is computed: `tickets` (tickets only), `kb` (KB only) or `all` (both, merged by similarity).
+| Scope | Collection | What is embedded | Stored document |
+|---|---|---|---|
+| `tickets` | `tickets` | `full_text`: subject + body | subject + body |
+| `tickets2` | `tickets2` | `title_text`: subject only | subject + body |
+| `kb` | `kb_articles` | the full article: title, symptoms, cause, steps, escalation | full article |
+| `kb2` | `kb_articles2` | the problem side: title + symptoms + cause | full article |
 
-In Python: `from src.search import search; search(text, scope="all", k=5)` returns a list of dicts with `id`, `source` (`tickets` or `kb`), `similarity`, `document` (ticket subject + body, or the full article) and the metadata. `search_tickets(text)` and `search_kb(text)` are shortcuts.
+- Tickets: 1,035 train tickets. Metadata: subject, answer, queue, type, priority, tags.
+- KB: 50 articles. Metadata: title, queue, tags, source ticket ids.
+- The stored document is the same in both collections of a pair, so the resolution model always gets the full text, whichever variant found it.
+- The KB pair is problem text against full article, not title against full text. The two KB variants are very close (mean cosine 0.94 between an article's two vectors, against 0.84 for a ticket's title and full-text vectors), so expect smaller differences between `kb` and `kb2` than between `tickets` and `tickets2`.
+
+**Pre-filter:** `scope` picks which collection is searched before any similarity is computed. `all` searches `tickets` and `kb` (both full text) and merges them by similarity; the other scopes search one collection only.
+
+In Python: `from src.search import search; search(text, scope="all", k=5)` returns a list of dicts with `id`, `source` (the scope name of the collection it came from), `similarity`, `document` and the metadata. `search_tickets(text)` and `search_kb(text)` are shortcuts for `tickets` and `kb`.
+
+**Cache note:** `embed_cached` reuses a `.npy` file whenever it exists, without checking what text it was made from. If you change what a collection embeds, delete its cache file first, or the old vectors are loaded.
 
 ### `main.py`
 It shows how many test tickets there are, with a few example ids, then asks for three things:
 1. **Query:** any text, or a test ticket id (its subject + body becomes the query).
-2. **Scope:** `all`, `tickets` or `kb` (Enter = `all`).
+2. **Scope:** `all`, `tickets`, `tickets2`, `kb` or `kb2` (Enter = `all`).
 3. **Number of results:** Enter = 5.
 
 Invalid answers are asked again. It prints the matches (similarity, source, id, queue, title) and then the resolution as the model writes it.
@@ -69,7 +81,7 @@ Invalid answers are asked again. It prints the matches (similarity, source, id, 
 - use only the given sources, and prefer KB articles when there are any;
 - cite each step with a source id. The prompt lists the ids from this search (`[KB-002]`, `[Ticket 516]`…), so the model doesn't copy an example id that wasn't in the results.
 
-**Known limitation:** every match is passed to the model, even a weak one. When nothing fits (for example test ticket 817, a phone problem, searched with `kb`: best similarity ≈ 0.53), the model can still write a fix and cite unrelated articles. A similarity cutoff before the model would fix this, but it has not been added yet.
+**Known limitation:** every match is passed to the model, even a weak one. When nothing fits (for example test ticket 817, a phone problem, searched with `kb2`: best similarity ≈ 0.53), the model can still write a fix and cite unrelated articles. A similarity cutoff before the model would fix this, but it has not been added yet.
 
 ## Pipeline (`notebooks/01_kb.ipynb`)
 
@@ -94,8 +106,10 @@ The test set is split off **before** any KB work, so no test ticket is used to w
 | `data/kb_pool.parquet` | no | The 379 tickets used to choose topics |
 | `embeddings/pool_full.npy` | no | Pool vectors; row *i* belongs to row *i* of `kb_pool.parquet` |
 | `embeddings/train_full.npy` | no | Train-ticket vectors; row *i* belongs to row *i* of `train.parquet` |
-| `embeddings/kb_full.npy` | no | KB-article vectors; row *i* belongs to line *i* of `kb_articles.jsonl` |
-| `chroma/` | no | ChromaDB database with the `tickets` and `kb_articles` collections |
+| `embeddings/train_title.npy` | no | Train-ticket title vectors; row *i* belongs to row *i* of `train.parquet` |
+| `embeddings/kb_full.npy` | no | KB full-article vectors; row *i* belongs to line *i* of `kb_articles.jsonl` |
+| `embeddings/kb_problem.npy` | no | KB problem-text vectors (title + symptoms + cause); row *i* belongs to line *i* of `kb_articles.jsonl` |
+| `chroma/` | no | ChromaDB database with the `tickets`, `tickets2`, `kb_articles` and `kb_articles2` collections |
 
 Example article:
 ```json

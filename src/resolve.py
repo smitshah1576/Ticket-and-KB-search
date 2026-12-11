@@ -19,14 +19,14 @@ Rules:
 
 def source_id(result):
     # How a source is labelled in the prompt and cited in the answer
-    if result["source"] == "kb":
+    if result["source"] == "kb" or result["source"] == "kb2":
         return "[" + result["id"] + "]"
     return "[Ticket " + result["id"] + "]"
 
 
 def format_source(result):
     similarity = str(round(result["similarity"], 2))
-    if result["source"] == "kb":
+    if result["source"] == "kb" or result["source"] == "kb2":
         return source_id(result) + " KB article (similarity " + similarity + ")\n" + result["document"]
     text = source_id(result) + " Past ticket (similarity " + similarity + ")\n"
     text += result["document"] + "\n\nAgent answer:\n" + result["answer"]
