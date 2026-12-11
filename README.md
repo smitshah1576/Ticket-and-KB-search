@@ -1,13 +1,13 @@
 # Ticket and KB Search – Customer IT Support
 
-Semantic search over IT helpdesk tickets and a knowledge base (KB) of articles that a local LLM writes from those tickets.
+Semantic search over IT helpdesk tickets and a knowledge base (KB) of articles that a local LLM writes from those tickets. The search results are then passed to the same LLM, which writes a final resolution for the issue.
 
 **Project goals**
 1. Use a public support-ticket dataset and generate 50–100 synthetic KB articles with a local LLM.
 2. Build ticket similarity search and KB search, with a pre-filter for "Tickets only" or "KB only".
 3. Compare embedding only the title with embedding the full text.
 
-**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search and the pre-filter. Goal 3 is not built yet.
+**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search, the pre-filter, and an LLM resolution built from the results. Goal 3 is not built yet.
 
 ## Data
 [Customer IT Support - Ticket Dataset](https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets) on Kaggle. This project uses `dataset-tickets-multi-lang3-4k.csv`, English tickets only.
@@ -20,7 +20,7 @@ Everything runs locally on CPU. No GPU or API key is needed.
 1. Install [Ollama](https://ollama.com) and pull the two models:
    ```bash
    ollama pull mxbai-embed-large   # embeddings (1024 dimensions)
-   ollama pull qwen2.5:7b          # writes the KB articles
+   ollama pull qwen2.5:7b          # writes the KB articles and the final resolution
    ```
 2. Create a Python environment (built with Python 3.14):
    ```bash
@@ -30,23 +30,46 @@ Everything runs locally on CPU. No GPU or API key is needed.
    ```
 3. Open `notebooks/01_kb.ipynb` and run all cells. The article-generation cell is commented out because it takes about an hour; uncomment it to regenerate.
 
-## Search (`src/`)
+## Search and resolution
+| File | What it does |
+|---|---|
+| `src/build_tickets_index.py` | Embeds the train tickets and builds the `tickets` collection |
+| `src/build_kb_index.py` | Embeds the KB articles and builds the `kb_articles` collection |
+| `src/search.py` | Searches one or both collections |
+| `src/resolve.py` | Sends the query and the search results to `qwen2.5:7b` and streams the resolution |
+| `main.py` | Asks for the query and settings, prints the matches, then the resolution |
+
+Run from the project root, after the notebook has created `data/train.parquet` and `data/test.parquet`:
+```bash
+python -m src.build_tickets_index    # embed + build the tickets collection (cache: embeddings/train_full.npy)
+python -m src.build_kb_index         # embed + build the kb_articles collection (cache: embeddings/kb_full.npy)
+python main.py                       # interactive search + resolution
+```
+
+### Search
 Two ChromaDB collections (cosine distance, `mxbai-embed-large`, normalised):
 - `tickets`: the 1,035 train tickets, embedded on `full_text` (subject + body). Metadata: subject, answer, queue, type, priority, tags.
 - `kb_articles`: the 50 KB articles, embedded on the problem side (title + symptoms + cause), because queries describe problems. The full article is stored as the document. Metadata: title, queue, tags, source ticket ids.
 
 **Pre-filter:** `scope` picks which collections are searched before any similarity is computed: `tickets` (tickets only), `kb` (KB only) or `all` (both, merged by similarity).
 
-Run from the project root, after the notebook has created `data/train.parquet` and `data/test.parquet`:
-```bash
-python -m src.build_tickets_index                    # embed + build the tickets collection (cache: embeddings/train_full.npy)
-python -m src.build_kb_index                         # embed + build the kb_articles collection (cache: embeddings/kb_full.npy)
-python main.py                                       # asks for the query, scope and number of results
-```
-`main.py` asks for three things: the query (any text, or a test ticket id whose subject + body becomes the query), the scope (`all`, `tickets` or `kb`; Enter = `all`) and the number of results (Enter = 5).
+In Python: `from src.search import search; search(text, scope="all", k=5)` returns a list of dicts with `id`, `source` (`tickets` or `kb`), `similarity`, `document` (ticket subject + body, or the full article) and the metadata. `search_tickets(text)` and `search_kb(text)` are shortcuts.
 
-It then prints the matches and streams a final resolution from `qwen2.5:7b` (`src/resolve.py`). The model gets the query plus each match: the full article for a KB result, and the ticket text plus the agent's answer for a ticket. It is told to give the likely cause, numbered steps that cite their sources (`[KB-002]`, `[Ticket 516]`), and when to escalate.
-In Python: `from src.search import search; search(text, scope="all", k=5)` returns a list of dicts with `id`, `source` (`tickets` or `kb`), `similarity` and the metadata. `search_tickets(text)` and `search_kb(text)` are shortcuts.
+### `main.py`
+It shows how many test tickets there are, with a few example ids, then asks for three things:
+1. **Query:** any text, or a test ticket id (its subject + body becomes the query).
+2. **Scope:** `all`, `tickets` or `kb` (Enter = `all`).
+3. **Number of results:** Enter = 5.
+
+Invalid answers are asked again. It prints the matches (similarity, source, id, queue, title) and then the resolution as the model writes it.
+
+### Resolution (`src/resolve.py`)
+`qwen2.5:7b` (temperature 0.3) gets the query and every match: the full article for a KB result, or the ticket text plus the agent's answer for a ticket. It is told to:
+- give the likely cause, then numbered steps, then when to escalate;
+- use only the given sources, and prefer KB articles when there are any;
+- cite each step with a source id. The prompt lists the ids from this search (`[KB-002]`, `[Ticket 516]`…), so the model doesn't copy an example id that wasn't in the results.
+
+**Known limitation:** every match is passed to the model, even a weak one. When nothing fits (for example test ticket 817, a phone problem, searched with `kb`: best similarity ≈ 0.53), the model can still write a fix and cite unrelated articles. A similarity cutoff before the model would fix this, but it has not been added yet.
 
 ## Pipeline (`notebooks/01_kb.ipynb`)
 
