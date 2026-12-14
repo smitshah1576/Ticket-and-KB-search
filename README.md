@@ -8,7 +8,7 @@ Semantic search over IT helpdesk tickets and a knowledge base (KB) of articles t
 3. Compare embedding only the title with embedding the full text.
 4. Classify each ticket as Incident or Service Request and assign a category, priority and team/queue, returned as JSON validated by Pydantic.
 
-**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search, the pre-filter, and an LLM resolution built from the results. Goal 3 is in progress: both embedding variants are built and searchable (`tickets` / `tickets2`, `kb` / `kb2`), but no evaluation over the test set yet. Goal 4 is done: `src/classify.py`, evaluated on the test set (see [Classification](#classification-srcclassifypy)).
+**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search, the pre-filter, and an LLM resolution built from the results. Goal 3 is in progress: both embedding variants are built and searchable (`tickets` / `tickets2`, `kb` / `kb2`), but no evaluation over the test set yet. Goal 4 is done: `src/classify.py`, with similar past tickets as examples in the prompt, evaluated on the test set (see [Classification](#classification-srcclassifypy)).
 
 ## Data
 [Customer IT Support - Ticket Dataset](https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets) on Kaggle. This project uses `dataset-tickets-multi-lang3-4k.csv`, English tickets only.
@@ -38,15 +38,15 @@ Everything runs locally on CPU. No GPU or API key is needed.
 | `src/build_kb_index.py` | Embeds the KB articles twice (full article and problem text) and builds `kb_articles` and `kb_articles2` |
 | `src/search.py` | Searches one or both collections |
 | `src/resolve.py` | Sends the query and the search results to `qwen2.5:7b` and streams the resolution |
-| `src/classify.py` | Classifies a ticket (type, category, priority, queue) with `qwen2.5:7b`; returns a Pydantic model |
-| `src/eval_classify.py` | Classifies every test ticket and reports accuracy against the labels |
+| `src/classify.py` | Classifies a ticket (type, category, priority, queue) with `qwen2.5:7b`, using 3 similar past tickets as examples; returns a Pydantic model |
+| `src/eval_classify.py` | Classifies every test ticket, saves the predictions to `data/test_classified_rag.jsonl` and reports accuracy against the labels |
 | `main.py` | Asks for the query and settings, prints the classification, the matches, then the resolution |
 
 Run from the project root, after the notebook has created `data/train.parquet` and `data/test.parquet`:
 ```bash
 python -m src.build_tickets_index    # builds tickets + tickets2 (cache: embeddings/train_full.npy, train_title.npy)
 python -m src.build_kb_index         # builds kb_articles + kb_articles2 (cache: embeddings/kb_full.npy, kb_problem.npy)
-python -m src.eval_classify          # classifier accuracy on the test set (about 25 min on CPU)
+python -m src.eval_classify          # classifier accuracy on the test set (about 25 min on CPU), writes data/test_classified_rag.jsonl
 python main.py                       # interactive classification + search + resolution
 ```
 
@@ -77,7 +77,7 @@ It shows how many test tickets there are, with a few example ids, then asks for 
 2. **Scope:** `all`, `tickets`, `tickets2`, `kb` or `kb2` (Enter = `all`).
 3. **Number of results:** Enter = 5.
 
-Invalid answers are asked again. It prints the classification as JSON, then the matches (similarity, source, id, queue, title) and then the resolution as the model writes it.
+Invalid answers are asked again. It prints the classification as JSON (made with the 3 most similar tickets from `tickets`, whatever scope was chosen), then the matches (similarity, source, id, queue, title) and then the resolution as the model writes it.
 
 ### Resolution (`src/resolve.py`)
 `qwen2.5:7b` (temperature 0.3) gets the query and every match: the full article for a KB result, or the ticket text plus the agent's answer for a ticket. It is told to:
@@ -88,7 +88,7 @@ Invalid answers are asked again. It prints the classification as JSON, then the 
 **Known limitation:** every match is passed to the model, even a weak one. When nothing fits (for example test ticket 817, a phone problem, searched with `kb2`: best similarity ≈ 0.53), the model can still write a fix and cite unrelated articles. A similarity cutoff before the model would fix this, but it has not been added yet.
 
 ## Classification (`src/classify.py`)
-`classify(text)` returns a `TicketClassification` Pydantic model:
+`classify(text, similar_tickets)` returns a `TicketClassification` Pydantic model:
 
 ```json
 {
@@ -103,6 +103,7 @@ Invalid answers are asked again. It prints the classification as JSON, then the 
 - The model's JSON schema is passed to Ollama as `format`, so `qwen2.5:7b` can only write JSON in that shape. The answer is then validated with `model_validate_json`. If validation fails, the call is tried once more, and then the `ValidationError` is raised.
 - Temperature 0, so the same ticket always gets the same labels.
 - The system prompt gives a one-line definition for every type, category, priority and queue.
+- **Retrieved examples:** before the ticket, the model gets the 3 most similar train tickets from the `tickets` collection (`search(text, "tickets", 3)`). For each one it sees the subject, queue, type (mapped to Incident / Service Request), priority and tags, with the instruction to use them as a guide but classify the new ticket on its own content. The collection holds only train tickets, so no test ticket is used as an example.
 
 **How the labels map to the dataset**
 
@@ -115,8 +116,8 @@ Invalid answers are asked again. It prints the classification as JSON, then the 
 
 **Category scoring:** a predicted category counts as correct when it is one of the ticket's 9 tags, and "Other" counts as correct when none of the ticket's tags is in the list. Many tickets carry 2 or more of these tags, so this score is more lenient than the others.
 
-### Results on the test set (183 tickets)
-From `data/test_classified.jsonl`. "Always the most common label" is the score of a classifier that always answers the most frequent label in the test set.
+### Results without examples (baseline, 183 test tickets)
+From `data/test_classified.jsonl`, made by the first version of `classify` (commit `6e25dc1`), which had no retrieved examples. The current code always adds examples; to regenerate this file, check out `src/classify.py` and `src/eval_classify.py` from `6e25dc1` and run `python -m src.eval_classify`. "Always the most common label" is the score of a classifier that always answers the most frequent label in the test set.
 
 | Field | Accuracy | Macro F1 | Always the most common label |
 |---|---|---|---|
@@ -159,6 +160,28 @@ From `data/test_classified.jsonl`. "Always the most common label" is the score o
 
 All 183 tickets got a valid answer. A ticket that failed validation twice would have stopped the run. Retries are not logged, so it is not known how many answers needed the second try.
 
+### Results with retrieved examples
+From `data/test_classified_rag.jsonl` (current code). Same 183 test tickets; "fixed" and "newly wrong" count tickets whose answer changed between the two runs.
+
+| Field | Baseline accuracy | With examples | Macro F1 (baseline → examples) | Fixed / newly wrong |
+|---|---|---|---|---|
+| `ticket_type` | 0.809 | **0.842** | 0.799 → 0.834 | 11 / 5 |
+| `priority` | 0.574 | 0.585 | 0.520 → 0.490 | 28 / 26 |
+| `queue` | 0.536 | 0.530 | 0.332 → 0.378 | 13 / 14 |
+| `category` | 0.732 | 0.743 | – | – |
+
+Only **type** clearly improves. For priority and queue the examples fix about as many tickets as they break; with 183 tickets, one ticket is about 0.5 points, so those changes are noise. Customer Service is still almost never predicted (1 of 28).
+
+**Why the examples help so little:** the 3 retrieved tickets often carry the right label, but they often disagree with each other. Measured on the test set, without the LLM:
+
+| Field | Right label among the 3 examples | Majority vote of the 3 |
+|---|---|---|
+| `ticket_type` | 93% | 0.765 |
+| `priority` | 81% | 0.503 |
+| `queue` | 75% | 0.541 |
+
+A majority vote of the neighbours is no better than the model on its own. Queue and priority are labelled inconsistently in this dataset: tickets that read almost the same often have different queues and priorities, so similar tickets give mixed signals. Type is the most consistent label, and it is the one field that gains.
+
 ## Pipeline (`notebooks/01_kb.ipynb`)
 
 | Step | What it does | Rows |
@@ -185,7 +208,8 @@ The test set is split off **before** any KB work, so no test ticket is used to w
 | `embeddings/train_title.npy` | no | Train-ticket title vectors; row *i* belongs to row *i* of `train.parquet` |
 | `embeddings/kb_full.npy` | no | KB full-article vectors; row *i* belongs to line *i* of `kb_articles.jsonl` |
 | `embeddings/kb_problem.npy` | no | KB problem-text vectors (title + symptoms + cause); row *i* belongs to line *i* of `kb_articles.jsonl` |
-| `data/test_classified.jsonl` | yes | Classifier predictions and true labels for the 183 test tickets |
+| `data/test_classified.jsonl` | yes | Baseline classifier predictions (no examples) and true labels for the 183 test tickets |
+| `data/test_classified_rag.jsonl` | yes | Classifier predictions with 3 retrieved examples, and true labels for the 183 test tickets |
 | `chroma/` | no | ChromaDB database with the `tickets`, `tickets2`, `kb_articles` and `kb_articles2` collections |
 
 Example article:

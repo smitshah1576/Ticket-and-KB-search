@@ -49,7 +49,7 @@ if __name__ == "__main__":
     print("\nQuery:", query, "\n")
 
     print("Classification (" + LLM_MODEL + "):")
-    print(classify(query).model_dump_json(indent=2), "\n")
+    print(classify(query, search(query, "tickets", 3)).model_dump_json(indent=2), "\n")
 
     results = search(query, scope=scope, k=k)
     for r in results:

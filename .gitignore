@@ -16,4 +16,5 @@ chroma/
 
 # Kept in git:
 # - data/kb_topics.json and data/kb_articles.jsonl (about 1 hour of LLM time to regenerate)
-# - data/test_classified.jsonl: src/eval_classify.py (about 25 min of LLM time to regenerate)
+# - data/test_classified.jsonl: baseline predictions, from src/eval_classify.py at commit 6e25dc1 (about 25 min of LLM time to regenerate)
+# - data/test_classified_rag.jsonl: src/eval_classify.py (about 25 min of LLM time to regenerate)

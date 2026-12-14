@@ -5,11 +5,14 @@ import json
 import pandas as pd
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
+from src.search import search
+
 from src.classify import CATEGORIES, QUEUES, TYPE_MAP, classify
 from src.config import DATA_DIR
 
 TAG_COLUMNS = ["tag_1", "tag_2", "tag_3", "tag_4", "tag_5", "tag_6", "tag_7", "tag_8", "tag_9"]
 OUT_FILE = DATA_DIR / "test_classified.jsonl"
+RAG_OUT_FILE = DATA_DIR / "test_classified_rag.jsonl"
 
 
 def category_is_correct(category, row):
@@ -34,13 +37,17 @@ def print_confusion(truth, predicted, labels):
     print("Rows = true queue, columns = predicted queue")
     print(table.to_string())
 
+def retrieve_similar_tickets(query):
+    return search(query, "tickets", 3)
+
 
 if __name__ == "__main__":
     test = pd.read_parquet(DATA_DIR / "test.parquet")
 
     rows = []
     for number, (index, row) in enumerate(test.iterrows(), start=1):
-        result = classify(row["full_text"])
+        similar_tickets = retrieve_similar_tickets(row["full_text"])
+        result = classify(row["full_text"], similar_tickets)
         record = result.model_dump()
         record["id"] = int(row["id"])
         record["true_type"] = TYPE_MAP[row["type"]]
@@ -51,10 +58,10 @@ if __name__ == "__main__":
         if number % 10 == 0:
             print(number, "/", len(test), "classified")
 
-    with open(OUT_FILE, "w", encoding="utf-8") as file:
+    with open(RAG_OUT_FILE, "w", encoding="utf-8") as file:
         for record in rows:
             file.write(json.dumps(record) + "\n")
-    print("Predictions saved to", OUT_FILE)
+    print("Predictions saved to", RAG_OUT_FILE)
 
     results = pd.DataFrame(rows)
     print_report("Type", results["true_type"], results["ticket_type"], ["Incident", "Service Request"])

@@ -96,11 +96,23 @@ queue (the team that should handle it):
 - General Inquiry: general questions that fit no other team.
 - Human Resources: HR matters."""
 
+def build_ticket_message(similar_tickets):
+    message = "Similar past tickets and how they were labelled. Use them as a guide, but classify the new ticket on its own content."
+    for ticket in similar_tickets:
+        message += "\n\nTicket: " + ticket["subject"]
+        message += "\nqueue: " + ticket["queue"] + "\ntype: " + TYPE_MAP[ticket["type"]] 
+        message += "\npriority: " + ticket["priority"] + "\ntags: " + ticket["tags"].replace("|", ", ")
 
-def classify(text):
+    return message
+
+
+def classify(text, similar_tickets):
     """Return a TicketClassification for one ticket text. Tries twice if the JSON is invalid."""
+
+    ticket_message = build_ticket_message(similar_tickets)
     messages = [
         {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": ticket_message},
         {"role": "user", "content": "Ticket:\n" + text},
     ]
     last_error = None
