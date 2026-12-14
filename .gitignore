@@ -14,4 +14,6 @@ data/*.parquet
 embeddings/
 chroma/
 
-# Kept in git: data/kb_topics.json and data/kb_articles.jsonl (about 1 hour of LLM time to regenerate)
+# Kept in git:
+# - data/kb_topics.json and data/kb_articles.jsonl (about 1 hour of LLM time to regenerate)
+# - data/test_classified.jsonl: src/eval_classify.py (about 25 min of LLM time to regenerate)

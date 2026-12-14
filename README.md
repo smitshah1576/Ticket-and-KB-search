@@ -105,6 +105,7 @@ Invalid answers are asked again. It prints the classification as JSON, then the 
 - The system prompt gives a one-line definition for every type, category, priority and queue.
 
 **How the labels map to the dataset**
+
 | Field | Allowed values | Ground truth in the dataset |
 |---|---|---|
 | `ticket_type` | Incident, Service Request | `type` has 4 values, mapped by ITIL: Incident + Problem → Incident; Request + Change → Service Request |
@@ -115,7 +116,48 @@ Invalid answers are asked again. It prints the classification as JSON, then the 
 **Category scoring:** a predicted category counts as correct when it is one of the ticket's 9 tags, and "Other" counts as correct when none of the ticket's tags is in the list. Many tickets carry 2 or more of these tags, so this score is more lenient than the others.
 
 ### Results on the test set (183 tickets)
-RESULTS_PLACEHOLDER
+From `data/test_classified.jsonl`. "Always the most common label" is the score of a classifier that always answers the most frequent label in the test set.
+
+| Field | Accuracy | Macro F1 | Always the most common label |
+|---|---|---|---|
+| `ticket_type` | 0.809 | 0.799 | 0.607 (Incident) |
+| `priority` | 0.574 | 0.520 | 0.475 (high) |
+| `queue` | 0.536 | 0.332 | 0.339 (Technical Support) |
+| `category` | 0.732 (lenient, see above) | – | – |
+
+**Type** works well: 94 of 111 incidents and 54 of 72 service requests are right, and the errors are about even in both directions.
+
+**Priority** leans towards medium. Only 52 of 87 high tickets are called high (34 become medium), and only 8 of 35 low tickets are called low (27 become medium). When the model says high, it is right 81% of the time.
+
+| True ↓ / predicted → | high | medium | low |
+|---|---|---|---|
+| high | 52 | 34 | 1 |
+| medium | 12 | 45 | 4 |
+| low | 0 | 27 | 8 |
+
+**Queue** is the weakest field:
+- The model leans towards Technical Support: 87% of Technical Support tickets are caught, but 45 tickets from other queues are also sent there.
+- Customer Service (28 tickets) is never predicted. Those tickets go to Technical Support (14), Product Support (8) and IT Support (6).
+- Technical Support, Product Support and IT Support overlap a lot in the dataset, so the model often swaps them.
+- Billing and Payments is almost perfect (15 of 15, precision 0.88). Billing tickets use clear words.
+- The 5 smallest queues have 2–9 tickets each, so their scores move a lot with one ticket.
+
+| Queue | Tickets | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Technical Support | 62 | 0.55 | 0.87 | 0.67 |
+| Product Support | 31 | 0.44 | 0.48 | 0.46 |
+| Customer Service | 28 | 0.00 | 0.00 | 0.00 |
+| IT Support | 22 | 0.36 | 0.36 | 0.36 |
+| Billing and Payments | 15 | 0.88 | 1.00 | 0.94 |
+| Returns and Exchanges | 9 | 0.56 | 0.56 | 0.56 |
+| Service Outages and Maintenance | 7 | 0.00 | 0.00 | 0.00 |
+| Sales and Pre-Sales | 5 | 1.00 | 0.20 | 0.33 |
+| General Inquiry | 2 | 0.00 | 0.00 | 0.00 |
+| Human Resources | 2 | 0.00 | 0.00 | 0.00 |
+
+**Category:** 73% of predicted categories are among the ticket's tags. Most used: Service Disruption (27), Network Issue (26), Hardware Failure (26), Software Bug (24). "Other" was used 8 times, but 28 test tickets have none of the category tags.
+
+All 183 tickets got a valid answer. A ticket that failed validation twice would have stopped the run. Retries are not logged, so it is not known how many answers needed the second try.
 
 ## Pipeline (`notebooks/01_kb.ipynb`)
 
