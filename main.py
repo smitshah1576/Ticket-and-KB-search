@@ -1,6 +1,7 @@
-# Interactive search over tickets and KB articles.
+# Interactive classification and search over tickets and KB articles.
 import pandas as pd
 
+from src.classify import classify
 from src.config import DATA_DIR, LLM_MODEL
 from src.resolve import resolve
 from src.search import SCOPES, search
@@ -46,6 +47,9 @@ if __name__ == "__main__":
     scope = ask_scope()
     k = ask_k()
     print("\nQuery:", query, "\n")
+
+    print("Classification (" + LLM_MODEL + "):")
+    print(classify(query).model_dump_json(indent=2), "\n")
 
     results = search(query, scope=scope, k=k)
     for r in results:

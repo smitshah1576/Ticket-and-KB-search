@@ -6,8 +6,9 @@ Semantic search over IT helpdesk tickets and a knowledge base (KB) of articles t
 1. Use a public support-ticket dataset and generate 50–100 synthetic KB articles with a local LLM.
 2. Build ticket similarity search and KB search, with a pre-filter for "Tickets only" or "KB only".
 3. Compare embedding only the title with embedding the full text.
+4. Classify each ticket as Incident or Service Request and assign a category, priority and team/queue, returned as JSON validated by Pydantic.
 
-**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search, the pre-filter, and an LLM resolution built from the results. Goal 3 is in progress: both embedding variants are built and searchable (`tickets` / `tickets2`, `kb` / `kb2`), but no evaluation over the test set yet.
+**Status:** goal 1 is done (50 articles). Goal 2 is done: ticket search, KB search, the pre-filter, and an LLM resolution built from the results. Goal 3 is in progress: both embedding variants are built and searchable (`tickets` / `tickets2`, `kb` / `kb2`), but no evaluation over the test set yet. Goal 4 is done: `src/classify.py`, evaluated on the test set (see [Classification](#classification-srcclassifypy)).
 
 ## Data
 [Customer IT Support - Ticket Dataset](https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets) on Kaggle. This project uses `dataset-tickets-multi-lang3-4k.csv`, English tickets only.
@@ -37,13 +38,16 @@ Everything runs locally on CPU. No GPU or API key is needed.
 | `src/build_kb_index.py` | Embeds the KB articles twice (full article and problem text) and builds `kb_articles` and `kb_articles2` |
 | `src/search.py` | Searches one or both collections |
 | `src/resolve.py` | Sends the query and the search results to `qwen2.5:7b` and streams the resolution |
-| `main.py` | Asks for the query and settings, prints the matches, then the resolution |
+| `src/classify.py` | Classifies a ticket (type, category, priority, queue) with `qwen2.5:7b`; returns a Pydantic model |
+| `src/eval_classify.py` | Classifies every test ticket and reports accuracy against the labels |
+| `main.py` | Asks for the query and settings, prints the classification, the matches, then the resolution |
 
 Run from the project root, after the notebook has created `data/train.parquet` and `data/test.parquet`:
 ```bash
 python -m src.build_tickets_index    # builds tickets + tickets2 (cache: embeddings/train_full.npy, train_title.npy)
 python -m src.build_kb_index         # builds kb_articles + kb_articles2 (cache: embeddings/kb_full.npy, kb_problem.npy)
-python main.py                       # interactive search + resolution
+python -m src.eval_classify          # classifier accuracy on the test set (about 25 min on CPU)
+python main.py                       # interactive classification + search + resolution
 ```
 
 ### Search
@@ -73,7 +77,7 @@ It shows how many test tickets there are, with a few example ids, then asks for 
 2. **Scope:** `all`, `tickets`, `tickets2`, `kb` or `kb2` (Enter = `all`).
 3. **Number of results:** Enter = 5.
 
-Invalid answers are asked again. It prints the matches (similarity, source, id, queue, title) and then the resolution as the model writes it.
+Invalid answers are asked again. It prints the classification as JSON, then the matches (similarity, source, id, queue, title) and then the resolution as the model writes it.
 
 ### Resolution (`src/resolve.py`)
 `qwen2.5:7b` (temperature 0.3) gets the query and every match: the full article for a KB result, or the ticket text plus the agent's answer for a ticket. It is told to:
@@ -82,6 +86,36 @@ Invalid answers are asked again. It prints the matches (similarity, source, id, 
 - cite each step with a source id. The prompt lists the ids from this search (`[KB-002]`, `[Ticket 516]`…), so the model doesn't copy an example id that wasn't in the results.
 
 **Known limitation:** every match is passed to the model, even a weak one. When nothing fits (for example test ticket 817, a phone problem, searched with `kb2`: best similarity ≈ 0.53), the model can still write a fix and cite unrelated articles. A similarity cutoff before the model would fix this, but it has not been added yet.
+
+## Classification (`src/classify.py`)
+`classify(text)` returns a `TicketClassification` Pydantic model:
+
+```json
+{
+  "ticket_type": "Incident",
+  "category": "Network Issue",
+  "priority": "medium",
+  "queue": "Technical Support"
+}
+```
+
+- Every field is a `Literal`, so Pydantic rejects any value outside the allowed lists.
+- The model's JSON schema is passed to Ollama as `format`, so `qwen2.5:7b` can only write JSON in that shape. The answer is then validated with `model_validate_json`. If validation fails, the call is tried once more, and then the `ValidationError` is raised.
+- Temperature 0, so the same ticket always gets the same labels.
+- The system prompt gives a one-line definition for every type, category, priority and queue.
+
+**How the labels map to the dataset**
+| Field | Allowed values | Ground truth in the dataset |
+|---|---|---|
+| `ticket_type` | Incident, Service Request | `type` has 4 values, mapped by ITIL: Incident + Problem → Incident; Request + Change → Service Request |
+| `category` | 12 topic tags + Other | No category column. The 12 most frequent topic tags (Software Bug, Network Issue, Billing Issue…); generic tags such as Technical Support or Urgent Issue are left out |
+| `priority` | low, medium, high | `priority` |
+| `queue` | the 10 queues | `queue` |
+
+**Category scoring:** a predicted category counts as correct when it is one of the ticket's 9 tags, and "Other" counts as correct when none of the ticket's tags is in the list. Many tickets carry 2 or more of these tags, so this score is more lenient than the others.
+
+### Results on the test set (183 tickets)
+RESULTS_PLACEHOLDER
 
 ## Pipeline (`notebooks/01_kb.ipynb`)
 
@@ -109,6 +143,7 @@ The test set is split off **before** any KB work, so no test ticket is used to w
 | `embeddings/train_title.npy` | no | Train-ticket title vectors; row *i* belongs to row *i* of `train.parquet` |
 | `embeddings/kb_full.npy` | no | KB full-article vectors; row *i* belongs to line *i* of `kb_articles.jsonl` |
 | `embeddings/kb_problem.npy` | no | KB problem-text vectors (title + symptoms + cause); row *i* belongs to line *i* of `kb_articles.jsonl` |
+| `data/test_classified.jsonl` | yes | Classifier predictions and true labels for the 183 test tickets |
 | `chroma/` | no | ChromaDB database with the `tickets`, `tickets2`, `kb_articles` and `kb_articles2` collections |
 
 Example article:
